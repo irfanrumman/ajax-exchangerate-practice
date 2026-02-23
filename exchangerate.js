@@ -5,7 +5,12 @@ async function getRate() {
   const currentData = await axios.get(apiUrl);
   document.getElementById("date").innerHTML = `${currentData.data.date}`;
   const conversionRate = currentData.data.rates.BDT;
-  const total = amount * conversionRate;
+  let total = "";
+  if (amount < 0 || isNaN(amount) || amount.trim() === "") {
+    total = "Please, Enter A Valid Number.";
+  } else {
+    total = amount * conversionRate;
+  }
   const totalAmount = (document.getElementById("totalamount").innerHTML =
     total);
 }
